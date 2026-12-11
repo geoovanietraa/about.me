@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello, I'm Geovanie! ✨ | Artist, Educator & Creative CV</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk & Fredoka (untuk judul bulat playful) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Space Grotesk"', 'sans-serif'],
+                        playful: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        ink: '#18181B',
+                        sunny: '#FFD43B',
+                        coral: '#FF758F',
+                        mint: '#63E6BE',
+                        lavender: '#B197FC',
+                        sky: '#74C0FC',
+                    },
+                    boxShadow: {
+                        'neo': '4px 4px 0px 0px #18181B',
+                        'neo-lg': '6px 6px 0px 0px #18181B',
+                        'neo-sm': '2px 2px 0px 0px #18181B',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Animasi Scroll Reveal & Floating Stickers -->
+    <style>
+        /* State awal elemen sebelum muncul saat di-scroll */
+        .reveal-item {
+            opacity: 0;
+            transform: translateY(28px) scale(0.97);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        /* State setelah elemen terlihat di layar */
+        .reveal-item.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Animasi mengambang lembut untuk stiker & doodle */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(var(--rot, 0deg)); }
+            50% { transform: translateY(-6px) rotate(calc(var(--rot, 0deg) + 4deg)); }
+        }
+
+        .sticker-float {
+            animation: floatSlow 3.6s ease-in-out infinite;
+        }
+
+        .sticker-float-delay {
+            animation: floatSlow 4.2s ease-in-out 1.1s infinite;
+        }
+
+        /* Hormati preferensi aksesibilitas pengguna jika mengurangi animasi */
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-item {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+            .sticker-float, .sticker-float-delay {
+                animation: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-cream text-ink font-sans antialiased selection:bg-sunny selection:text-ink overflow-x-hidden">
+
+    <!-- Latar Belakang Dekoratif Halus (Titik-titik) -->
+    <div class="fixed inset-0 pointer-events-none opacity-35 z-0" style="background-image: radial-gradient(#18181B 1px, transparent 1px); background-size: 24px 24px;"></div>
+
+    <!-- Navigasi Mengambang (Sticky Top Pill) -->
+    <header class="sticky top-3 z-40 px-4 max-w-2xl mx-auto">
+        <nav class="bg-white/95 backdrop-blur-md border-2 border-ink shadow-neo rounded-full px-4 py-2.5 flex items-center justify-between gap-2">
+            <a href="#perkenalan" class="font-display font-bold text-base sm:text-lg tracking-tight flex items-center gap-1.5">
+                <span class="inline-block w-3 h-3 rounded-full bg-coral border border-ink"></span>
+                <span>geovanie.space</span>
+            </a>
+            
+            <div class="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm font-semibold">
+                <a href="#tentang" class="px-2.5 py-1.5 rounded-full hover:bg-sunny/60 transition-colors">Tentang</a>
+                <a href="#experience" class="px-2.5 py-1.5 rounded-full hover:bg-mint/60 transition-colors">Experience</a>
+                <a href="#publikasi" class="px-2.5 py-1.5 rounded-full hover:bg-lavender/50 transition-colors">Publikasi</a>
+                <a href="#kontak" class="px-3 py-1.5 rounded-full bg-ink text-white hover:bg-coral hover:text-ink border border-transparent hover:border-ink transition-all">Sapa!</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Kontainer Utama (Mobile-First, Maksimal 2xl agar nyaman dibaca seperti Bio Link & Blog) -->
+    <main class="relative z-10 max-w-2xl mx-auto px-4 pt-6 pb-20 space-y-12">
+
+        <!-- =========================================================
+             1. HERO / PERKENALAN DIRI (SCRAPBOOK PAPER-CUTOUT COLLAGE)
+             ========================================================= -->
+        <section id="perkenalan" class="bg-[#FAF5E8] border-2 border-ink shadow-neo-lg rounded-3xl relative overflow-hidden">
+            
+            <!-- Tekstur Kertas Kusut Halus (SVG Noise Filter) -->
+            <div class="absolute inset-0 opacity-25 pointer-events-none mix-blend-multiply" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22paper%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.04%22 numOctaves=%225%22 result=%22noise%22/%3E%3CfeDiffuseLighting in=%22noise%22 lighting-color=%22%23fff%22 surfaceScale=%221.8%22%3E%3CfeDistantLight azimuth=%2245%22 elevation=%2260%22/%3E%3C/feDiffuseLighting%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23paper)%22/%3E%3C/svg%3E');"></div>
+
+            <!-- Sobekan Kertas Grid Kotak-Kotak (Pojok Kiri Atas) -->
+            <div class="absolute top-0 left-0 w-36 sm:w-48 h-14 bg-white border-b-2 border-r-2 border-ink/20 pointer-events-none z-0"
+                 style="background-image: linear-gradient(to right, rgba(24,24,27,0.14) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.14) 1px, transparent 1px); background-size: 14px 14px; clip-path: polygon(0 0, 100% 0, 92% 68%, 74% 85%, 52% 72%, 28% 92%, 0 78%);">
+            </div>
+
+            <!-- Sobekan Kertas Coral Pink (Pojok Kanan Atas) -->
+            <div class="absolute -top-2 -right-3 w-28 h-20 bg-coral/75 pointer-events-none z-0"
+                 style="clip-path: polygon(18% 0, 100% 0, 100% 92%, 78% 76%, 55% 88%, 32% 58%, 12% 35%);">
+            </div>
+
+            <!-- Sobekan Kertas Grid Kotak-Kotak Lavender/Sky (Pojok Kiri Bawah) -->
+            <div class="absolute bottom-0 left-0 w-56 sm:w-72 h-12 bg-lavender/45 pointer-events-none z-0"
+                 style="background-image: linear-gradient(to right, rgba(24,24,27,0.18) 1px, transparent 1px), linear-gradient(to bottom, rgba(24,24,27,0.18) 1px, transparent 1px); background-size: 14px 14px; clip-path: polygon(0 38%, 18% 22%, 39% 42%, 62% 18%, 84% 36%, 100% 15%, 100% 100%, 0 100%);">
+            </div>
+
+            <!-- Doodle Coretan Tangan (SVG) -->
+            <svg class="absolute top-5 right-3 w-14 h-10 text-sky pointer-events-none z-10" viewBox="0 0 80 50" fill="none">
+                <path d="M5 12 C 22 4, 34 38, 22 40 C 12 42, 18 20, 42 26 C 58 30, 68 22, 75 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <svg class="absolute bottom-10 left-3 w-12 h-10 text-sky pointer-events-none z-10" viewBox="0 0 70 50" fill="none">
+                <path d="M6 15 C 18 35, 32 8, 40 24 C 46 36, 56 28, 64 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <svg class="absolute bottom-3 left-1/2 -translate-x-6 w-14 h-9 text-coral pointer-events-none z-10" viewBox="0 0 80 45" fill="none">
+                <path d="M5 25 C 18 5, 36 12, 30 28 C 24 40, 44 38, 56 26 C 64 18, 70 22, 75 20" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+
+            <!-- Konten Utama Hero Scrapbook -->
+            <div class="relative z-10 p-6 sm:p-8 pt-10 sm:pt-11 flex flex-col-reverse sm:flex-row items-center justify-between gap-7">
+                
+                <!-- Kolom Kiri: Teks Perkenalan Playful -->
+                <div class="w-full sm:w-[56%] text-center sm:text-left space-y-4">
+                    
+                    <!-- Judul Ala Scrapbook: Hello, I'm Geovanie -->
+                    <div class="relative inline-block">
+                        <!-- Bintang Kuning Kiri -->
+                        <svg class="hidden sm:block absolute -left-6 -top-2 w-5 h-5 text-sunny" viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z"/>
+                        </svg>
+
+                        <div class="flex items-center justify-center sm:justify-start gap-2">
+                            <h1 class="font-playful text-4xl sm:text-5xl font-bold text-ink tracking-tight leading-none">
+                                Hello,
+                            </h1>
+                            <!-- Lengkungan Pelangi Sunny Yellow -->
+                            <svg class="w-12 h-10 text-sunny shrink-0 -mt-2" viewBox="0 0 60 50" fill="none">
+                                <path d="M8 38 C 10 12, 42 8, 50 34" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M16 40 C 18 22, 38 18, 44 36" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                                <path d="M24 42 C 25 31, 34 29, 37 38" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+
+                        <!-- Baris Kedua dengan Highlight Pill Pastel Lavender/Sky -->
+                        <div class="relative inline-block mt-1">
+                            <span class="absolute inset-x-0 bottom-1 h-4 sm:h-5 bg-lavender/60 rounded-full -z-10"></span>
+                            <p class="font-playful text-3xl sm:text-4xl font-bold tracking-tight leading-none px-1">
+                                <span class="text-coral" style="-webkit-text-stroke: 1px #18181B;">I'm</span>
+                                <span class="text-ink">Geovanie!</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Role Badges: Artist, Art Enthusiast & Creative Educator -->
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+                        <span class="inline-flex items-center gap-1.5 bg-mint/70 border border-ink rounded-full px-3 py-1 text-xs font-bold shadow-neo-sm">
+                            <span>🎨</span>
+                            <span>Artist & Art Enthusiast</span>
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 bg-sunny/80 border border-ink rounded-full px-3 py-1 text-xs font-bold shadow-neo-sm">
+                            <span>📚</span>
+                            <span>Creative Educator</span>
+                        </span>
+                    </div>
+
+                    <!-- Tombol Aksi & Sosial Media (Paragraf pengantar dihapus sesuai permintaan) -->
+                    <div class="pt-1 flex flex-wrap items-center justify-center sm:justify-start gap-2.5">
+                        <a href="#kontak" class="inline-flex items-center gap-2 bg-coral hover:bg-coral/90 text-ink font-bold text-sm px-4 py-2.5 rounded-2xl border-2 border-ink shadow-neo active:translate-x-0.5 active:translate-y-0.5 transition-all">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                            <span>Kolaborasi Yuk</span>
+                        </a>
+                        
+                        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="p-2.5 bg-white hover:bg-sunny rounded-2xl border-2 border-ink shadow-neo active:translate-x-0.5 active:translate-y-0.5 transition-all">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                        </a>
+                        
+                        <a href="https://scholar.google.com/citations?user=fJPsG5YAAAAJ&hl=id" target="_blank" rel="noopener noreferrer" aria-label="Google Scholar" class="p-2.5 bg-white hover:bg-sky rounded-2xl border-2 border-ink shadow-neo active:translate-x-0.5 active:translate-y-0.5 transition-all" title="Google Scholar">
+                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                        </a>
+
+                        <button onclick="copyEmail()" aria-label="Salin Email" class="p-2.5 bg-white hover:bg-mint rounded-2xl border-2 border-ink shadow-neo active:translate-x-0.5 active:translate-y-0.5 transition-all" title="Salin Email">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Kolase Foto Efek Stiker Potongan Kertas -->
+                <div class="w-full sm:w-[44%] flex flex-col items-center justify-center relative">
+                    <div class="relative w-52 h-60 sm:w-56 sm:h-64 flex items-center justify-center">
+                        
+                        <!-- 1. Lengkungan Garis Sunny Yellow di Belakang Foto -->
+                        <svg class="absolute -top-4 -left-3 w-44 h-44 text-sunny pointer-events-none z-0" viewBox="0 0 160 160" fill="none">
+                            <path d="M22 115 C 8 65, 42 18, 95 16 C 128 15, 146 34, 150 54" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+                            <path d="M36 112 C 26 72, 52 34, 94 32 C 118 31, 134 45, 138 60" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+                            <path d="M50 108 C 44 80, 62 50, 93 48 C 110 47, 121 57, 125 68" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/>
+                        </svg>
+
+                        <!-- 2. Sobekan Kertas Vertikal Coral Pink di Belakang Kanan Foto -->
+                        <div class="absolute top-3 right-1 w-24 h-52 bg-coral pointer-events-none z-0 shadow-xs"
+                             style="clip-path: polygon(12% 0%, 88% 2%, 95% 15%, 86% 28%, 96% 44%, 87% 62%, 94% 80%, 88% 98%, 8% 100%, 16% 78%, 6% 54%, 15% 30%);">
+                        </div>
+
+                        <!-- 3. Stiker Cangkir Kopi Lucu (Kiri Tengah) -->
+                        <div style="--rot: -12deg;" class="sticker-float absolute left-0 top-20 z-20 -rotate-12 bg-white p-1.5 rounded-full border-2 border-ink shadow-neo-sm pointer-events-none">
+                            <span class="text-base leading-none block">☕</span>
+                        </div>
+
+                        <!-- 4. Stiker Lencana "Hello!" (Kanan Atas) -->
+                        <div style="--rot: 12deg;" class="sticker-float-delay absolute -right-2 top-8 z-20 rotate-12 bg-sunny border-2 border-ink shadow-neo-sm rounded-full px-2.5 py-1 text-[11px] font-playful font-bold text-ink pointer-events-none">
+                            Hello! 👋
+                        </div>
+
+                        <!-- 5. Bingkai Foto Utama dengan Efek White Sticker Cutout -->
+                        <div class="relative z-10 w-44 h-52 sm:w-48 sm:h-56 p-1.5 bg-white rounded-t-full rounded-b-3xl shadow-[0_6px_14px_rgba(24,24,27,0.22)] border border-zinc-200 group">
+                            <div class="w-full h-full rounded-t-full rounded-b-2xl overflow-hidden bg-cream relative">
+                                <img 
+                                    id="profile-image" 
+                                    src="profil.jpg" 
+                                    onerror="this.onerror=null; this.src='https://placehold.co/400x480/FFD43B/18181B?text=Foto+Geovanie';"
+                                    alt="Foto Profil Geovanie" 
+                                    class="w-full h-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- 6. Plester Silang (Washi Tape Biru Kotak-Kotak) -->
+                        <div class="absolute bottom-1 right-1 z-20 w-14 h-9 pointer-events-none">
+                            <div class="absolute inset-x-0 top-3 h-3.5 bg-sky/80 border border-white/80 rotate-12 shadow-xs"
+                                 style="background-image: repeating-linear-gradient(45deg, rgba(255,255,255,0.45) 0, rgba(255,255,255,0.45) 3px, transparent 3px, transparent 6px);">
+                            </div>
+                            <div class="absolute inset-x-0 top-3 h-3.5 bg-lavender/85 border border-white/80 -rotate-12 shadow-xs"
+                                 style="background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.45) 0, rgba(255,255,255,0.45) 3px, transparent 3px, transparent 6px);">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- =========================================================
+             2. TENTANG AKU (CERITA SINGKAT & KEPRIBADIAN)
+             ========================================================= -->
+        <section id="tentang" class="space-y-4">
+            <div class="flex items-center justify-between">
+                <h2 class="font-display text-2xl font-bold flex items-center gap-2">
+                    <span class="bg-lavender border-2 border-ink rounded-xl p-1.5 shadow-neo-sm">
+                        <i data-lucide="smile" class="w-5 h-5"></i>
+                    </span>
+                    <span>Tentang Aku</span>
+                </h2>
+                <span class="text-xs font-bold bg-white border border-ink rounded-full px-3 py-1">📍 Pekanbaru, Riau</span>
+            </div>
+
+            <!-- Bento Grid Tentang Aku -->
+            <div class="space-y-4">
+                <!-- Kartu Cerita Utama (Full Width karena kartu 3+ tahun dihapus) -->
+                <div class="bg-sunny/30 border-2 border-ink shadow-neo rounded-3xl p-5 sm:p-6 space-y-2.5">
+                    <h3 class="font-display font-bold text-lg flex items-center gap-2">
+                        <span>Sedikit Cerita Singkat</span>
+                        <span>📖✨</span>
+                    </h3>
+                    <p class="text-sm text-zinc-800 leading-relaxed">
+                        Aku adalah pribadi yang memiliki ketertarikan besar terhadap dunia visual dan segala hal yang berbau kreativitas. Di sela kesibukan mengajar dan berkarya, aku sangat menikmati waktu dengan <strong>menggambar</strong> untuk menuangkan imajinasi serta <strong>menulis</strong> berbagai gagasan—mulai dari catatan refleksi kreatif hingga tulisan ilmiah. Bagiku, seni dan pendidikan selalu berjalan beriringan untuk menyampaikan pesan dengan cara yang lebih bermakna.
+                    </p>
+                </div>
+
+                <!-- 3 Kartu Mini Kepribadian (Disesuaikan dengan Geovanie) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="bg-white border-2 border-ink shadow-neo rounded-3xl p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-sky/40 border border-ink flex items-center justify-center shrink-0 text-lg">🌱</div>
+                        <div>
+                            <p class="font-bold text-sm">Curious Learner</p>
+                            <p class="text-xs text-zinc-600">Selalu antusias mempelajari hal-hal baru</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-2 border-ink shadow-neo rounded-3xl p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-coral/40 border border-ink flex items-center justify-center shrink-0 text-lg">🎨</div>
+                        <div>
+                            <p class="font-bold text-sm">Art Lover</p>
+                            <p class="text-xs text-zinc-600">Mencintai seni, visual & kreativitas</p>
+                        </div>
+                    </div>
+
+                    <div class="bg-white border-2 border-ink shadow-neo rounded-3xl p-4 flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-2xl bg-mint/50 border border-ink flex items-center justify-center shrink-0 text-lg">💬</div>
+                        <div>
+                            <p class="font-bold text-sm">Open Discussant</p>
+                            <p class="text-xs text-zinc-600">Senang bertukar pikiran & diskusi bareng</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             3. EXPERIENCE AND ACHIEVEMENTS
+             ========================================================= -->
+        <section id="experience" class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-display text-2xl font-bold flex items-center gap-2">
+                    <span class="bg-sunny border-2 border-ink rounded-xl p-1.5 shadow-neo-sm">
+                        <i data-lucide="award" class="w-5 h-5"></i>
+                    </span>
+                    <span>Experience & Achievements</span>
+                </h2>
+            </div>
+
+            <!-- KATEGORI 1: Teaching & Educational Experience -->
+            <div class="bg-white border-2 border-ink shadow-neo rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-mint/60 border border-ink flex items-center justify-center text-base">🏫</span>
+                    <h3 class="font-display font-bold text-lg">Teaching & Educational Experience</h3>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Pengalaman 1: Praktik Mengajar -->
+                    <div class="relative pl-6 border-l-2 border-ink">
+                        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-mint border-2 border-ink"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <h4 class="font-bold text-base">Guru Pendidikan Agama Islam (Praktik Mengajar)</h4>
+                            <span class="text-xs font-bold bg-mint/40 border border-ink rounded-full px-2.5 py-0.5">SMK Migas Bumi Melayu Riau</span>
+                        </div>
+                        <p class="text-sm text-zinc-700 mt-2 leading-relaxed">
+                            Menjalani praktik mengajar secara langsung dengan menghadirkan metode pembelajaran Pendidikan Agama Islam (PAI) yang kreatif, interaktif, dan menarik minat siswa di kelas.
+                        </p>
+                    </div>
+
+                    <!-- Pengalaman 2: Tim Tracer Study Pendidikan Agama Islam -->
+                    <div class="relative pl-6 border-l-2 border-ink">
+                        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-sunny border-2 border-ink"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <h4 class="font-bold text-base">Tim Tracer Study Pendidikan Agama Islam</h4>
+                            <span class="text-xs font-bold bg-sunny/60 border border-ink rounded-full px-2.5 py-0.5">Prodi PAI • Research & Data</span>
+                        </div>
+                        <p class="text-sm text-zinc-700 mt-2 leading-relaxed">
+                            Berperan aktif dalam tim pelacakan jejak alumni (<em>tracer study</em>) Program Studi Pendidikan Agama Islam, meliputi pendataan, komunikasi, serta analisis rekam jejak karier lulusan guna mendukung evaluasi dan pengembangan mutu pendidikan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KATEGORI 2: Speaking Experience (Dilengkapi Tombol Foto Sertifikat) -->
+            <div class="bg-white border-2 border-ink shadow-neo rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-sky/50 border border-ink flex items-center justify-center text-base">🎙️</span>
+                    <h3 class="font-display font-bold text-lg">Speaking Experience</h3>
+                </div>
+
+                <div class="relative pl-6 border-l-2 border-ink space-y-3">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-sky border-2 border-ink"></span>
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <h4 class="font-bold text-base">Presenter – International Conference TSCS 4</h4>
+                            <span class="text-xs font-bold bg-sky/30 border border-ink rounded-full px-2.5 py-0.5">International Speaker</span>
+                        </div>
+                        <p class="text-xs font-semibold text-zinc-500 mt-0.5">Tarbiyah Suska Conference Series 4</p>
+                        <p class="text-sm text-zinc-700 mt-2 leading-relaxed">
+                            Mempresentasikan karya ilmiah dan gagasan mengenai <strong>Filsafat Pendidikan</strong>, khususnya mengkaji aliran <em>Perennialism</em> dan <em>Reconstructionism</em> dalam konteks pendidikan masa kini.
+                        </p>
+                    </div>
+
+                    <!-- Bingkai Sertifikat TSCS 4 -->
+                    <div class="pt-2">
+                        <div class="w-full h-56 sm:h-64 bg-cream border-2 border-ink rounded-2xl overflow-hidden flex items-center justify-center relative shadow-neo-sm">
+                            <img 
+                                id="inline-cert-img" 
+                                src="sertifikat.jpg" 
+                                alt="Sertifikat Presenter TSCS 4" 
+                                class="w-full h-full object-contain p-2"
+                            >
+                            <iframe 
+                                id="inline-cert-pdf" 
+                                src="" 
+                                title="Sertifikat Presenter TSCS 4 (PDF)" 
+                                class="w-full h-full hidden border-0"
+                            ></iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KATEGORI 3: Exhibition Experience -->
+            <div class="bg-white border-2 border-ink shadow-neo rounded-3xl p-5 sm:p-6 space-y-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-lavender/60 border border-ink flex items-center justify-center text-base">🖼️</span>
+                    <h3 class="font-display font-bold text-lg">Exhibition Experience</h3>
+                </div>
+
+                <div class="space-y-5">
+                    <!-- Pameran 1: Golden Hour 2026 -->
+                    <div class="relative pl-6 border-l-2 border-ink">
+                        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-sunny border-2 border-ink"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <h4 class="font-bold text-base">Pameris Karya Fotografi – Event "Golden Hour"</h4>
+                            <span class="text-xs font-bold bg-sunny/70 border border-ink rounded-full px-2.5 py-0.5">2026</span>
+                        </div>
+                        <p class="text-sm text-zinc-700 mt-1.5 leading-relaxed">
+                            Berpartisipasi sebagai pameris dengan menampilkan karya visual di bidang fotografi yang mengeksplorasi pencahayaan alami dan cerita di balik momen senja.
+                        </p>
+                    </div>
+
+                    <!-- Pameran 2: Liminality: Move On 2026 -->
+                    <div class="relative pl-6 border-l-2 border-ink">
+                        <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-lavender border-2 border-ink"></span>
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <h4 class="font-bold text-base">Pameris Karya Seni – Event "Liminality: Move On"</h4>
+                            <span class="text-xs font-bold bg-lavender/50 border border-ink rounded-full px-2.5 py-0.5">2026</span>
+                        </div>
+                        <p class="text-sm text-zinc-700 mt-1.5 leading-relaxed">
+                            Terpilih menjadi pameris dengan memamerkan <strong>dua karya sekaligus</strong>, yaitu satu karya individu dan satu karya kolaborasi kolektif.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- KATEGORI 4: Awards & Achievements (Juara 2 Lomba Poster Tingkat Kota Pekanbaru) -->
+            <div class="bg-coral/15 border-2 border-ink shadow-neo rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-xl bg-sunny border border-ink flex items-center justify-center text-base">🏆</span>
+                    <h3 class="font-display font-bold text-lg">Awards & Achievements</h3>
+                </div>
+
+                <div class="relative pl-6 border-l-2 border-ink space-y-3">
+                    <span class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-coral border-2 border-ink"></span>
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-1">
+                            <h4 class="font-bold text-base">Juara 2 Lomba Poster Tingkat Kota Pekanbaru</h4>
+                            <span class="text-xs font-bold bg-sunny border border-ink rounded-full px-2.5 py-0.5">2nd Winner 🥈</span>
+                        </div>
+                        <p class="text-sm text-zinc-700 mt-1.5 leading-relaxed">
+                            Meraih penghargaan Juara 2 dalam ajang kompetisi desain poster tingkat Kota Pekanbaru melalui perpaduan konsep visual kreatif dan pesan komunikatif.
+                        </p>
+                    </div>
+
+                    <!-- 2 Bingkai Foto Langsung: Desain Poster & Foto Memegang Piala -->
+                    <div class="pt-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <!-- Kolom 1: Desain Poster -->
+                        <div>
+                            <div class="w-full h-52 bg-white border-2 border-ink rounded-2xl overflow-hidden flex items-center justify-center shadow-neo-sm">
+                                <img 
+                                    id="inline-poster-img" 
+                                    src="poster.jpg" 
+                                    alt="Desain Poster Juara 2 Pekanbaru" 
+                                    class="w-full h-full object-contain p-1.5"
+                                >
+                            </div>
+                        </div>
+
+                        <!-- Kolom 2: Foto Memegang Piala -->
+                        <div>
+                            <div class="w-full h-52 bg-white border-2 border-ink rounded-2xl overflow-hidden flex items-center justify-center shadow-neo-sm">
+                                <img 
+                                    id="inline-trophy-img" 
+                                    src="piala.jpg" 
+                                    alt="Foto Memegang Piala Juara 2" 
+                                    class="w-full h-full object-cover"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             4. PUBLIKASI & KARYA TULIS (GOOGLE SCHOLAR)
+             ========================================================= -->
+        <section id="publikasi" class="space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <h2 class="font-display text-2xl font-bold flex items-center gap-2">
+                    <span class="bg-coral border-2 border-ink rounded-xl p-1.5 shadow-neo-sm">
+                        <i data-lucide="book-open-check" class="w-5 h-5"></i>
+                    </span>
+                    <span>Publikasi & Karya Tulis</span>
+                </h2>
+                <a href="https://scholar.google.com/citations?user=fJPsG5YAAAAJ&hl=id" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold bg-sky/50 hover:bg-sky border-2 border-ink rounded-full px-3.5 py-1.5 shadow-neo-sm transition-all">
+                    <i data-lucide="graduation-cap" class="w-3.5 h-3.5"></i>
+                    <span>Google Scholar</span>
+                    <i data-lucide="external-link" class="w-3 h-3"></i>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Kartu 1: Artikel Ilmiah & Sinta 3 -->
+                <article class="bg-white border-2 border-ink shadow-neo rounded-3xl p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-2xl bg-sunny/60 border border-ink flex items-center justify-center text-xl">📄</span>
+                            <span class="bg-mint border border-ink rounded-full px-2.5 py-0.5 text-xs font-bold">Terindeks SINTA 3</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg">3 Artikel Ilmiah Terpublikasi</h3>
+                        <p class="text-xs text-zinc-600 leading-relaxed">
+                            Telah menerbitkan 3 artikel penelitian ilmiah di jurnal akademik, dengan salah satu artikel berhasil terindeks pada jurnal bereputasi <strong>SINTA 3</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-zinc-200">
+                        <a href="https://scholar.google.com/citations?user=fJPsG5YAAAAJ&hl=id" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-cream hover:bg-sunny text-ink font-bold text-xs py-2.5 px-3 rounded-xl border-2 border-ink shadow-neo-sm transition-all">
+                            <span>Baca Artikel di Google Scholar</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Kartu 2: Buku Terbitan -->
+                <article class="bg-white border-2 border-ink shadow-neo rounded-3xl p-5 flex flex-col justify-between space-y-4">
+                    <div class="space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-2xl bg-lavender/50 border border-ink flex items-center justify-center text-xl">📕</span>
+                            <span class="bg-coral/40 border border-ink rounded-full px-2.5 py-0.5 text-xs font-bold">Book Author</span>
+                        </div>
+                        <h3 class="font-display font-bold text-lg">1 Buku Terbitan</h3>
+                        <p class="text-xs text-zinc-600 leading-relaxed">
+                            Menulis dan menerbitkan satu karya buku sebagai wujud kecintaan dalam menuangkan gagasan kreatif dan edukatif ke dalam bentuk literasi yang berdampak.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-zinc-200">
+                        <a href="https://scholar.google.com/citations?view_op=view_citation&hl=id&user=fJPsG5YAAAAJ&citation_for_view=fJPsG5YAAAAJ:hC7cP41nSMkC" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-cream hover:bg-lavender/50 text-ink font-bold text-xs py-2.5 px-3 rounded-xl border-2 border-ink shadow-neo-sm transition-all">
+                            <span>Lihat Detail Buku Terbitan</span>
+                            <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             5. SKILL & MINAT (PILL TAGS WARNA-WARNI)
+             ========================================================= -->
+        <section class="bg-white border-2 border-ink shadow-neo rounded-3xl p-6 space-y-4">
+            <h2 class="font-display text-xl font-bold flex items-center gap-2">
+                <span>⚡</span>
+                <span>Keahlian & Minat Kreatif</span>
+            </h2>
+
+            <div class="flex flex-wrap gap-2">
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-sunny/60 border border-ink">Illustration & Drawing</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-coral/40 border border-ink">Poster & Visual Design</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-mint/50 border border-ink">Creative Teaching (PAI)</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-lavender/40 border border-ink">Academic & Creative Writing</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-sky/40 border border-ink">Photography</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-cream border border-ink">Public Speaking</span>
+                <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-sunny/40 border border-ink">Educational Philosophy</span>
+            </div>
+        </section>
+
+        <!-- =========================================================
+             6. KONTAK & KOLABORASI (CTA CARD)
+             ========================================================= -->
+        <section id="kontak" class="bg-sunny border-2 border-ink shadow-neo-lg rounded-3xl p-6 sm:p-8 text-center space-y-4 relative overflow-hidden">
+            <div class="inline-block bg-white border border-ink rounded-full px-3 py-1 text-xs font-bold">
+                💌 Jangan sungkan menyapa!
+            </div>
+
+            <h2 class="font-display text-2xl sm:text-3xl font-bold">
+                Punya ide seru, proyek seni, atau diskusi edukasi?
+            </h2>
+
+            <p class="text-sm text-zinc-800 max-w-md mx-auto">
+                Aku selalu senang bertukar pikiran, berkolaborasi dalam proyek kreatif & pameran, maupun berbagi inspirasi seputar dunia pendidikan. Yuk terhubung!
+            </p>
+
+            <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="https://wa.me/-" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-ink text-white hover:bg-zinc-800 font-bold text-sm px-6 py-3 rounded-2xl border-2 border-ink shadow-neo active:translate-x-0.5 active:translate-y-0.5 transition-all">
+                    <i data-lucide="message-circle" class="w-4 h-4 text-mint"></i>
+                    <span>Chat via WhatsApp</span>
+                </a>
+
+                <button onclick="copyEmail()" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-cream text-ink font-bold text-sm px-6 py-3 rounded-2xl border-2 border-ink shadow-neo active:translate-x-0.5 active:translate-y-0.5 transition-all">
+                    <i data-lucide="copy" class="w-4 h-4"></i>
+                    <span id="email-btn-text">andhikageovanieputra@gmail.com</span>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Sederhana -->
+    <footer class="relative z-10 text-center pb-8 px-4 text-xs font-semibold text-zinc-600">
+        <p>Dibuat dengan penuh semangat ✨ © 2026 Geovanie</p>
+    </footer>
+
+    <!-- Toast Notifikasi (Pengganti alert) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-ink text-white text-xs font-bold px-4 py-2.5 rounded-full border-2 border-sunny shadow-neo opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2">
+        <span>✅</span>
+        <span id="toast-message">Pesan berhasil disalin!</span>
+    </div>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // Inisialisasi Ikon Lucide
+        if (typeof lucide !== 'undefined') {
+            lucide.createIcons();
+        }
+
+        // 1. Animasi Muncul Saat Scroll (Intersection Observer dengan Stagger Delay)
+        function initScrollAnimations() {
+            // Pilih seluruh section utama, kartu Bento Grid, dan item publikasi
+            const animatedElements = document.querySelectorAll(
+                'main > section, #tentang .grid > div, #experience > div:not(:first-child), #publikasi article'
+            );
+
+            animatedElements.forEach((el, index) => {
+                el.classList.add('reveal-item');
+                // Beri jeda berurutan (stagger) halus untuk elemen yang bersebelahan
+                const staggerDelay = (index % 3) * 90;
+                el.style.transitionDelay = `${staggerDelay}ms`;
+            });
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        // Hapus delay setelah animasi selesai agar hover tetap responsif
+                        setTimeout(() => {
+                            entry.target.style.transitionDelay = '0ms';
+                        }, 800);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            animatedElements.forEach(el => observer.observe(el));
+        }
+
+        // Jalankan animasi scroll saat halaman selesai dimuat
+        window.addEventListener('DOMContentLoaded', initScrollAnimations);
+
+        // 4. Fitur Salin Email ke Clipboard
+        function copyEmail() {
+            const email = 'andhikageovanieputra@gmail.com';
+            const tempInput = document.createElement('input');
+            tempInput.value = email;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+
+            showToast('Alamat email berhasil disalin! 📋');
+        }
+
+        // 4. Notifikasi Toast Halus
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.remove('opacity-100', 'translate-y-0');
+                toast.classList.add('opacity-0', 'translate-y-2');
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
